@@ -1,0 +1,169 @@
+﻿let audioContext = null;
+let recording = false;
+let playing = false;
+let tune = [];
+let timers = [];
+let hindi = false;
+
+const notesBox = document.getElementById("notes");
+const statusBox = document.getElementById("status");
+
+function getAudio() {
+    if (!audioContext) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioClass) {
+            statusBox.textContent = hindi ? "आपका ब्राउज़र ऑडियो सपोर्ट नहीं करता।" : "Your browser does not support audio.";
+            return null;
+        }
+        audioContext = new AudioClass();
+    }
+    if (audioContext.state === "suspended") audioContext.resume();
+    return audioContext;
+}
+
+function playTone(frequency, duration = 0.35, type = "sine") {
+    const audio = getAudio();
+    if (!audio) return;
+
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.001, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.25, audio.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.start();
+    oscillator.stop(audio.currentTime + duration);
+}
+
+function playDrum(kind) {
+    const audio = getAudio();
+    if (!audio) return;
+
+    if (kind === "kick") {
+        playTone(90, 0.25, "sine");
+    } else if (kind === "snare") {
+        playTone(180, 0.12, "triangle");
+        playTone(350, 0.08, "square");
+    } else {
+        playTone(900, 0.06, "sine");
+    }
+}
+
+function updateNotes() {
+    notesBox.textContent = tune.length
+        ? tune.map(item => item.label).join(" 🎵 ")
+        : (hindi ? "🎶 आपके सुर यहाँ दिखेंगे 🎶" : "🎶 Your notes will appear here 🎶");
+}
+
+function playKey(button) {
+    if (playing) return;
+
+    const frequency = Number(button.dataset.note);
+    playTone(frequency);
+    button.style.background = "#ffe47b";
+    setTimeout(() => button.style.background = "#fff", 180);
+
+    if (recording) {
+        tune.push({
+            frequency,
+            label: button.textContent.trim(),
+            duration: 0.35
+        });
+        updateNotes();
+    }
+}
+
+document.querySelectorAll(".key").forEach(button => {
+    button.addEventListener("click", () => playKey(button));
+});
+
+document.querySelectorAll("[data-drum]").forEach(button => {
+    button.addEventListener("click", () => {
+        playDrum(button.dataset.drum);
+        button.style.transform = "scale(.9)";
+        setTimeout(() => button.style.transform = "", 120);
+    });
+});
+
+document.getElementById("record").addEventListener("click", () => {
+    if (playing) return;
+    tune = [];
+    recording = true;
+    updateNotes();
+    statusBox.textContent = hindi ? "🔴 रिकॉर्डिंग शुरू! पियानो बजाएँ।" : "🔴 Recording! Play the piano keys.";
+});
+
+document.getElementById("play").addEventListener("click", () => {
+    if (!tune.length || playing) {
+        statusBox.textContent = hindi ? "पहले अपनी धुन रिकॉर्ड करें!" : "Record a tune first!";
+        return;
+    }
+
+    recording = false;
+    playing = true;
+    timers.forEach(clearTimeout);
+    timers = [];
+
+    tune.forEach((item, index) => {
+        const timer = setTimeout(() => {
+            playTone(item.frequency, item.duration);
+            if (index === tune.length - 1) {
+                const finish = setTimeout(() => {
+                    playing = false;
+                    statusBox.textContent = hindi ? "🎉 आपकी धुन पूरी हुई!" : "🎉 Your tune is complete!";
+                }, 400);
+                timers.push(finish);
+            }
+        }, index * 450);
+        timers.push(timer);
+    });
+
+    statusBox.textContent = hindi ? "🎶 आपकी धुन बज रही है..." : "🎶 Playing your tune...";
+});
+
+document.getElementById("stop").addEventListener("click", () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    playing = false;
+    recording = false;
+    statusBox.textContent = hindi ? "संगीत रोक दिया गया।" : "Music stopped.";
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    tune = [];
+    playing = false;
+    recording = false;
+    updateNotes();
+    statusBox.textContent = hindi ? "धुन साफ हो गई!" : "Tune cleared!";
+});
+
+document.getElementById("language").addEventListener("click", () => {
+    hindi = !hindi;
+    document.getElementById("subtitle").textContent = hindi
+        ? "संगीत बजाएँ, आवाज़ें बनाएँ और अपनी धुन तैयार करें!"
+        : "Play music, make sounds and create your own tune!";
+    document.getElementById("pianoTitle").textContent = hindi ? "🎹 जादुई पियानो" : "🎹 Magic Piano";
+    document.getElementById("pianoHint").textContent = hindi ? "संगीत के सुर बजाने के लिए बटन दबाएँ!" : "Tap the keys to play musical notes!";
+    document.getElementById("drumTitle").textContent = hindi ? "🥁 मजेदार ड्रम" : "🥁 Funny Drums";
+    document.getElementById("createTitle").textContent = hindi ? "🎼 अपनी धुन बनाएँ" : "🎼 Create Your Tune";
+    document.getElementById("createHint").textContent = hindi ? "पियानो बजाएँ और अपनी धुन रिकॉर्ड करें!" : "Play piano keys and record your own music!";
+    document.getElementById("record").textContent = hindi ? "🔴 रिकॉर्ड" : "🔴 Record";
+    document.getElementById("play").textContent = hindi ? "▶ धुन बजाएँ" : "▶ Play Tune";
+    document.getElementById("stop").textContent = hindi ? "⏹ रोकें" : "⏹ Stop";
+    document.getElementById("clear").textContent = hindi ? "🗑 साफ करें" : "🗑 Clear";
+    updateNotes();
+});
+
+window.addEventListener("beforeunload", () => {
+    timers.forEach(clearTimeout);
+    if (audioContext) audioContext.close();
+});
+
+updateNotes();

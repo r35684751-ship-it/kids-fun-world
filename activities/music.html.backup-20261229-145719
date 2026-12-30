@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music World - Kids Fun World</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;min-height:100vh;background:linear-gradient(135deg,#27105c,#713cba,#e16bb5);font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;color:white;text-align:center}
+.wrap{max-width:850px;margin:auto}
+h1{font-size:38px;margin:8px}
+.panel{background:#ffffff20;border:1px solid #ffffff50;border-radius:22px;padding:20px;margin:16px 0}
+.piano{display:flex;justify-content:center;gap:5px;margin:20px auto;max-width:650px}
+.key{height:170px;flex:1;min-width:0;background:#fff;color:#39205e;border:0;border-radius:0 0 12px 12px;box-shadow:0 6px #c5b7d8;font:700 16px 'Baloo 2';cursor:pointer}
+.key:active{background:#ffe47b;transform:translateY(4px);box-shadow:0 2px #c5b7d8}
+.key span{display:block;margin-top:110px}
+.drum{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.drum button{width:95px;height:95px;border:5px solid #ffffff65;border-radius:50%;background:#ffca55;color:#48245f;font-size:32px;cursor:pointer;box-shadow:0 6px #9c5aaf}
+.action{border:0;border-radius:13px;padding:11px 18px;margin:6px;background:#ffe47b;color:#39205e;font:700 17px 'Baloo 2';cursor:pointer}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#notes{min-height:40px;font-size:22px;letter-spacing:5px;word-break:break-word}
+#status{min-height:25px}
+@media(max-width:500px){h1{font-size:30px}.panel{padding:12px}.key{height:130px;font-size:13px}.key span{margin-top:85px}}
+</style>
+<link rel='stylesheet' href='../css/language-switcher.css'>
+<link rel='stylesheet' href='../css/kids-security.css'>
+</head>
+<body>
+<div class="wrap">
+<h1>🎵 Magical Music World</h1>
+<p id="subtitle">Play music, make sounds and create your own tune!</p>
+
+<section class="panel">
+<h2 id="pianoTitle">🎹 Magic Piano</h2>
+<div class="piano" id="piano">
+<button class="key" data-note="261.63">C<span>C</span></button>
+<button class="key" data-note="293.66">D<span>D</span></button>
+<button class="key" data-note="329.63">E<span>E</span></button>
+<button class="key" data-note="349.23">F<span>F</span></button>
+<button class="key" data-note="392.00">G<span>G</span></button>
+<button class="key" data-note="440.00">A<span>A</span></button>
+<button class="key" data-note="493.88">B<span>B</span></button>
+<button class="key" data-note="523.25">C<span>C</span></button>
+</div>
+<p id="pianoHint">Tap the keys to play musical notes!</p>
+</section>
+
+<section class="panel">
+<h2 id="drumTitle">🥁 Funny Drums</h2>
+<div class="drum">
+<button data-drum="kick">🥁</button>
+<button data-drum="snare">👏</button>
+<button data-drum="hat">✨</button>
+</div>
+</section>
+
+<section class="panel">
+<h2 id="createTitle">🎼 Create Your Tune</h2>
+<p id="createHint">Play piano keys and record your own music!</p>
+<div id="notes">🎶 Your notes will appear here 🎶</div>
+<div class="controls">
+<button class="action" id="record">🔴 Record</button>
+<button class="action" id="play">▶ Play Tune</button>
+<button class="action" id="stop">⏹ Stop</button>
+<button class="action" id="clear">🗑 Clear</button>
+</div>
+<div id="status"></div>
+</section>
+
+<button class="action" id="language">हिंदी / English</button>
+<p><a href="../index.html" style="color:white">← Back to Kids Fun World</a></p>
+</div>
+<script src="../game-js/music.js"></script>
+<script src='../js/star-bridge.js'></script>
+<script src='../js/child-progress.js'></script>
+<script src='../js/language-switcher.js'></script>
+<script src='../js/kids-security.js'></script>
+</body>
+</html>
+
+
+

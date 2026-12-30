@@ -1,0 +1,303 @@
+﻿const videos=[
+{id:"Kd_YwDfMbus",title:"Motu Patlu - Motu The King Of Tribe",category:"funny",label:"Motu Patlu"},
+{id:"sI6wgtS9Tjs",title:"Motu Patlu - Masti Unlimited",category:"funny",label:"Motu Patlu"},
+{id:"-05zf0ZIfPA",title:"Chhota Bheem VS Kalia - Spicy Food Challenge",category:"adventure",label:"Chhota Bheem"},
+{id:"6ip29P4tWAc",title:"Chhota Bheem - Dholakpur's Christmas Party",category:"adventure",label:"Chhota Bheem"}
+];
+
+let current=0,filter="all",player=null,playerReady=false,progressTimer=null;
+let videoClosed=false;
+let history=[],progress={};
+
+try{history=JSON.parse(localStorage.getItem("cartoonHistory")||"[]")}catch(e){history=[]}
+try{progress=JSON.parse(localStorage.getItem("cartoonProgress")||"{}")}catch(e){progress={}}
+
+const $=id=>document.getElementById(id);
+const frame=document.querySelector(".video-frame");
+const playerSection=document.querySelector(".player-section");
+const iframe=$("videoPlayer");
+
+function save(){
+ localStorage.setItem("cartoonHistory",JSON.stringify(history));
+ localStorage.setItem("cartoonProgress",JSON.stringify(progress));
+}
+
+function formatTime(s){
+ s=Math.floor(s||0);
+ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+
+function shuffledStart(){
+ let options=videos.map((v,i)=>i);
+ const previous=Number(localStorage.getItem("lastCartoonIndex"));
+ if(options.length>1&&Number.isInteger(previous)&&previous>=0&&previous<videos.length)
+  options=options.filter(i=>i!==previous);
+ return options[Math.floor(Math.random()*options.length)];
+}
+
+function setupCloseButton(){
+ if($("closeVideoBtn"))return;
+ const btn=document.createElement("button");
+ btn.id="closeVideoBtn";
+ btn.className="video-close";
+ btn.type="button";
+ btn.textContent="×";
+ btn.title="Close video and stop playback";
+ btn.setAttribute("aria-label","Close video");
+ btn.onclick=closeVideo;
+ frame.appendChild(btn);
+}
+
+function stopPlayback(){
+ try{
+  if(player&&playerReady)player.stopVideo();
+ }catch(e){}
+ try{
+  iframe.contentWindow.postMessage(
+   JSON.stringify({event:"command",func:"stopVideo",args:[]}),"*"
+  );
+ }catch(e){}
+ if(progressTimer){clearInterval(progressTimer);progressTimer=null}
+ iframe.src="about:blank";
+ player=null;
+ playerReady=false;
+}
+
+function closeVideo(){
+ videoClosed=true;
+ stopPlayback();
+ frame.classList.remove("is-floating");
+ frame.classList.add("is-closed");
+}
+
+function playVideo(index){
+ current=(index+videos.length)%videos.length;
+ const v=videos[current];
+
+ videoClosed=false;
+ frame.classList.remove("is-closed");
+ frame.classList.remove("is-floating");
+
+ iframe.setAttribute("allow","accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; web-share");
+ iframe.src="https://www.youtube.com/embed/"+v.id+"?enablejsapi=1&rel=0&playsinline=1";
+
+ $("videoTitle").textContent=v.title;
+ $("videoCategory").textContent=v.label+" • "+v.category;
+ $("videoCounter").textContent="Video "+(current+1)+" of "+videos.length;
+
+ localStorage.setItem("lastCartoonIndex",String(current));
+ history=history.filter(x=>x.id!==v.id);
+ history.unshift({id:v.id,title:v.title,category:v.category,watchedAt:Date.now()});
+ history=history.slice(0,30);
+ if(!progress[v.id])progress[v.id]=0;
+
+ save();
+ renderHistory();
+ renderGrid();
+ $("seekBar").value=0;
+ $("timeText").textContent="--:--";
+
+ if(window.YT&&window.YT.Player){
+  setTimeout(()=>{if(!videoClosed)setupYouTubeAPI()},250);
+ }else setupYouTubeAPI();
+}
+
+function renderGrid(){
+ const list=videos.map((v,i)=>({...v,index:i}))
+  .filter(v=>filter==="all"||v.category===filter);
+
+ $("videoGrid").innerHTML=list.map(v=>
+  `<article class="video-card" data-index="${v.index}">
+   <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="">
+   <h3>${v.title}</h3><p>${v.label} • ▶ Watch</p>
+  </article>`
+ ).join("");
+
+ document.querySelectorAll(".video-card").forEach(card=>{
+  card.onclick=()=>playVideo(Number(card.dataset.index));
+ });
+}
+
+function renderHistory(){
+ $("historyList").innerHTML=history.length?
+  history.map(v=>
+   `<div class="history-item" data-id="${v.id}">
+    <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="">
+    <div><strong>${v.title}</strong><small>Previously watched</small></div>
+   </div>`
+  ).join(""):'<p class="empty">Abhi tak koi video nahi dekha gaya.</p>';
+
+ document.querySelectorAll("#historyList .history-item").forEach(el=>{
+  el.onclick=()=>{
+   const i=videos.findIndex(v=>v.id===el.dataset.id);
+   if(i>=0)playVideo(i);
+  };
+ });
+
+ const items=Object.keys(progress)
+  .filter(id=>progress[id]>0)
+  .map(id=>videos.find(v=>v.id===id))
+  .filter(Boolean);
+
+ $("continueList").innerHTML=items.length?
+  items.map(v=>
+   `<div class="history-item" data-id="${v.id}">
+    <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="">
+    <div><strong>${v.title}</strong><small>Saved viewing progress</small></div>
+   </div>`
+  ).join(""):'<p class="empty">You started watching videos will appear here.</p>';
+
+ document.querySelectorAll("#continueList .history-item").forEach(el=>{
+  el.onclick=()=>{
+   const i=videos.findIndex(v=>v.id===el.dataset.id);
+   if(i>=0)playVideo(i);
+  };
+ });
+}
+
+function setupYouTubeAPI(){
+ if(videoClosed)return;
+ if(window.YT&&window.YT.Player){makePlayer();return}
+ if(document.getElementById("youtubeIframeApi"))return;
+
+ const s=document.createElement("script");
+ s.id="youtubeIframeApi";
+ s.src="https://www.youtube.com/iframe_api";
+ document.head.appendChild(s);
+ window.onYouTubeIframeAPIReady=makePlayer;
+}
+
+function makePlayer(){
+ if(videoClosed||!window.YT||!window.YT.Player)return;
+ try{
+  playerReady=false;
+  player=new YT.Player("videoPlayer",{
+   events:{
+    onReady:()=>{
+     playerReady=true;
+     if(progressTimer)clearInterval(progressTimer);
+     progressTimer=setInterval(updateProgress,1000);
+    }
+   }
+  });
+ }catch(e){}
+}
+
+function updateProgress(){
+ if(videoClosed||!player||!playerReady)return;
+ try{
+  const t=player.getCurrentTime();
+  const d=player.getDuration();
+  if(d>0){
+   progress[videos[current].id]=Math.floor(t);
+   save();
+   $("seekBar").max=Math.floor(d);
+   $("seekBar").value=Math.floor(t);
+   $("timeText").textContent=formatTime(t)+" / "+formatTime(d);
+  }
+ }catch(e){}
+}
+
+function updateFloatingPlayer(){
+ if(videoClosed||frame.classList.contains("is-closed"))return;
+
+ let placeholder=document.getElementById("videoFramePlaceholder");
+
+ if(!placeholder){
+  placeholder=document.createElement("div");
+  placeholder.id="videoFramePlaceholder";
+  placeholder.style.width="100%";
+  placeholder.style.aspectRatio="16/9";
+  placeholder.style.display="none";
+  frame.parentNode.insertBefore(placeholder,frame);
+ }
+
+ const originalTop=placeholder.getBoundingClientRect().top;
+
+ if(originalTop<75){
+  if(!frame.classList.contains("is-floating")){
+   const h=frame.getBoundingClientRect().height;
+   placeholder.style.height=h+"px";
+   placeholder.style.display="block";
+   frame.classList.add("is-floating");
+  }
+ }else{
+  frame.classList.remove("is-floating");
+  placeholder.style.display="none";
+ }
+}
+
+$("prevBtn").onclick=()=>playVideo(current-1);
+$("nextBtn").onclick=()=>playVideo(current+1);
+$("randomBtn").onclick=()=>playVideo(shuffledStart());
+
+$("seekBar").onchange=()=>{
+ if(player&&playerReady&&player.seekTo)
+  player.seekTo(Number($("seekBar").value),true);
+};
+
+$("clearHistory").onclick=()=>{
+ if(confirm("Clear watched history?")){
+  history=[];
+  progress={};
+  save();
+  renderHistory();
+ }
+};
+
+document.querySelectorAll(".filter").forEach(b=>{
+ b.onclick=()=>{
+  filter=b.dataset.filter;
+  document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
+  renderGrid();
+ };
+});
+
+$("langBtn").onclick=()=>{
+ const hi=document.documentElement.lang!=="hi";
+ document.documentElement.lang=hi?"hi":"en";
+ $("langBtn").textContent=hi?"English":"हिंदी";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=hi?el.dataset.hi:el.dataset.en;
+ });
+};
+
+setupCloseButton();
+setupYouTubeAPI();
+renderGrid();
+renderHistory();
+playVideo(shuffledStart());
+
+let floatingRaf = 0;
+
+function scheduleFloatingUpdate(){
+ if(floatingRaf) return;
+ floatingRaf = requestAnimationFrame(()=>{
+  floatingRaf = 0;
+  updateFloatingPlayer();
+ });
+}
+
+window.addEventListener("scroll",scheduleFloatingUpdate,{passive:true});
+window.addEventListener("resize",scheduleFloatingUpdate,{passive:true});
+window.addEventListener("pagehide",()=>{
+ if(progressTimer)clearInterval(progressTimer);
+ try{if(player&&playerReady)player.stopVideo()}catch(e){}
+});
+
+
+
+/* Stop video whenever page goes into background */
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  try{
+   if(player && playerReady && player.pauseVideo) player.pauseVideo();
+   else iframe.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");
+  }catch(e){}
+ }
+});
+window.addEventListener("pagehide",()=>{
+ try{
+  if(player && playerReady && player.pauseVideo) player.pauseVideo();
+ }catch(e){}
+});

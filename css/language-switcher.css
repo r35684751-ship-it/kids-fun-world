@@ -1,0 +1,15 @@
+﻿.language-switcher {
+  position:fixed;
+  right:14px;
+  bottom:16px;
+  z-index:99999;
+  border:0;
+  border-radius:30px;
+  padding:12px 19px;
+  background:linear-gradient(135deg,#673ab7,#ec4899);
+  color:white;
+  font-weight:900;
+  font-size:15px;
+  box-shadow:0 5px 20px #0004;
+  cursor:pointer;
+}

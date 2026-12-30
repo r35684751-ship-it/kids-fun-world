@@ -1,0 +1,29 @@
+﻿.cloud-backup-box {
+  max-width:700px;
+  margin:22px auto;
+  padding:22px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#e2f2ff,#f4e8ff);
+  box-shadow:0 8px 24px #0002;
+  text-align:center;
+}
+.cloud-backup-box h2 {color:#55409a}
+.cloud-backup-box button {
+  border:0;
+  border-radius:13px;
+  padding:13px 20px;
+  margin:7px;
+  background:#6245b5;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.cloud-backup-box button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+#cloudBackupStatus {
+  margin-top:14px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}

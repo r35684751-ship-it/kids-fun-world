@@ -1,0 +1,46 @@
+﻿/* Cartoon Cinema visual upgrade */
+body {
+  scroll-behavior: smooth;
+}
+
+.cinema-category-upgrade {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:14px;
+  margin:22px 0;
+}
+
+.cinema-category-upgrade button {
+  border:0;
+  border-radius:20px;
+  padding:20px 10px;
+  background:linear-gradient(135deg,#fff,#f2eaff);
+  box-shadow:0 7px 20px #55408020;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.cinema-category-upgrade button:hover {
+  transform:translateY(-5px) scale(1.03);
+  background:linear-gradient(135deg,#ffe2f2,#e6e2ff);
+}
+
+.smart-topic-upgrade {
+  border-radius:22px;
+  padding:20px;
+  margin:18px 0;
+  background:linear-gradient(135deg,#fff2c9,#e4f6ff);
+  box-shadow:0 8px 25px #5552;
+}
+
+.smart-topic-upgrade h2 {
+  color:#6846b5;
+}
+
+@media(max-width:600px) {
+  .cinema-category-upgrade {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}

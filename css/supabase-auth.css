@@ -1,0 +1,35 @@
+﻿.supabase-auth-box {
+  max-width:520px;
+  margin:25px auto;
+  padding:22px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#e8eaff,#fff0f5);
+  box-shadow:0 8px 25px #0002;
+  color:#26304d;
+}
+.supabase-auth-box h2 {text-align:center}
+.supabase-auth-box input {
+  width:100%;
+  box-sizing:border-box;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:12px;
+  font-size:15px;
+}
+.supabase-auth-box button {
+  border:0;
+  border-radius:12px;
+  padding:12px 17px;
+  margin:5px;
+  background:#6545b5;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.supabase-auth-box button.logout {background:#d94b62}
+#supabaseAuthStatus {
+  padding:10px;
+  text-align:center;
+  overflow-wrap:anywhere;
+}

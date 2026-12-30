@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Cartoon Cinema</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/cartoon-cinema.css?v=20261229005508">
+<link rel="stylesheet" href="../css/media-upgrade.css">
+<link rel='stylesheet' href='../css/language-switcher.css'>
+<link rel='stylesheet' href='../css/kids-security.css'>
+<link rel='stylesheet' href='../css/auto-repair.css?v=20261229005733'>
+</head>
+<body>
+<header class="topbar">
+<a href="../index.html" class="back">🏠 Home</a>
+<div class="brand">🍿 KIDS CARTOON CINEMA</div>
+<button id="langBtn">हिंदी</button>
+</header>
+
+<main class="container">
+<section class="hero">
+<h1 data-en="Welcome to Cartoon Cinema!" data-hi="कार्टून सिनेमा में आपका स्वागत है!">Welcome to Cartoon Cinema!</h1>
+<p data-en="Funny cartoons, amazing adventures and lovely stories!" data-hi="मजेदार कार्टून, रोमांचक सफर और प्यारी कहानियाँ!">Funny cartoons, amazing adventures and lovely stories!</p>
+</section>
+
+<section class="player-section">
+<div class="player-title">
+<div><span class="live-dot"></span> NOW PLAYING</div>
+<span id="videoCounter">Video 1</span>
+</div>
+<div class="video-frame">
+<iframe id="videoPlayer" src="about:blank" title="Kids Cartoon Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<h2 id="videoTitle">Motu Patlu - Chotu Ka Project</h2>
+<p id="videoCategory">Funny Cartoon</p>
+<div class="player-controls">
+<button id="prevBtn">⏮ Previous</button>
+<button id="nextBtn">Next ⏭</button>
+<button id="randomBtn">🎲 Surprise Me</button>
+</div>
+<div class="progress-area">
+<span>⏪</span>
+<input type="range" id="seekBar" min="0" max="100" value="0">
+<span>⏩</span>
+<span id="timeText">--:--</span>
+</div>
+<p class="small-note">Video controls and full screen are available inside the player.</p>
+</section>
+
+<section class="library">
+<h2>🎞️ Cartoon Collection</h2>
+<div class="filters">
+<button class="filter active" data-filter="all">All Videos</button>
+<button class="filter" data-filter="funny">😂 Funny</button>
+<button class="filter" data-filter="adventure">🦸 Adventure</button>
+<button class="filter" data-filter="story">📖 Stories</button>
+</div>
+<div id="videoGrid" class="video-grid"></div>
+</section>
+
+<section class="history-section">
+<div class="section-heading">
+<h2>🕘 Recently Watched</h2>
+<button id="clearHistory">Clear History</button>
+</div>
+<div id="historyList" class="history-list">
+<p class="empty">Your watched videos will appear here.</p>
+</div>
+</section>
+
+<section class="history-section">
+<h2>▶️ Continue Watching</h2>
+<div id="continueList" class="history-list">
+<p class="empty">Videos you started will appear here.</p>
+</div>
+</section>
+<footer>CREATED BY CHANDAN KUMAR</footer>
+</main>
+<script src="../game-js/cartoon-cinema.js?v=20261229005508"></script>
+<script src='../js/screen-time.js'></script>
+<script src='../js/star-bridge.js'></script>
+<script src='../js/child-progress.js'></script>
+<script src="../js/media-upgrade.js"></script>
+<script src='../js/language-switcher.js'></script>
+<script src='../js/kids-security.js'></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

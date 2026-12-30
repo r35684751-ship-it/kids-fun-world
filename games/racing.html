@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="global-no-browser-popups">
+(function () {
+    window.alert = function () {};
+    window.confirm = function () { return false; };
+    window.prompt = function () { return null; };
+    window.open = function () { return null; };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Racing - Kids Fun World</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;text-align:center;color:white;font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;background:linear-gradient(135deg,#0984e3,#6c5ce7)}
+header{max-width:600px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+button,a{border:0;border-radius:14px;padding:10px 17px;color:white;background:#ffffff35;font:700 16px inherit;text-decoration:none;cursor:pointer}
+h1{font-size:clamp(30px,7vw,45px);margin:18px 0 5px;text-shadow:3px 4px #302080}
+.stats{display:flex;justify-content:center;gap:12px;margin:15px auto}
+.stat{background:white;color:#4938a8;padding:8px 22px;border-radius:15px;min-width:110px}
+.stat strong{display:block;font-size:24px}
+#track{position:relative;width:min(92vw,340px);height:510px;margin:15px auto;background:#35a853;border:7px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px #30208066}
+#road{position:absolute;inset:0 18% ;background:#555;overflow:hidden}
+.line{position:absolute;top:-100%;left:49%;width:7px;height:200%;background:repeating-linear-gradient(to bottom,#fff 0 35px,transparent 35px 70px);animation:roadMove .55s linear infinite}
+@keyframes roadMove{to{transform:translateY(70px)}}
+.car{position:absolute;z-index:3;width:43px;height:66px;border-radius:13px 13px 8px 8px;font-size:30px;display:grid;place-items:center;filter:drop-shadow(0 4px 3px #2228)}
+#player{bottom:15px;left:calc(50% - 21px)}
+.enemy{top:-75px}
+#startScreen{position:absolute;z-index:5;inset:0;background:#171747d9;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+#startScreen h2{font-size:30px}
+#startScreen button{background:#00b894;padding:13px 30px}
+.controls{display:flex;justify-content:center;gap:35px;margin:12px auto}
+.controls button{width:100px;height:55px;background:#ff7675;font-size:25px}
+#message{min-height:28px;font-weight:800}
+footer{margin-top:20px;font-weight:800}
+</style>
+<link rel='stylesheet' href='../css/language-switcher.css'>
+<link rel='stylesheet' href='../css/kids-security.css'>
+</head>
+<body>
+<header>
+<a href="../index.html">🏠 Home</a>
+<button id="language">हिन्दी</button>
+<a href="puzzle.html">🧩 Puzzle</a>
+</header>
+<h1 id="heading">🏎️ Mini Racing</h1>
+<p id="subtitle">Avoid other cars and drive as far as you can!</p>
+<div class="stats">
+<div class="stat"><strong id="score">0</strong><span id="scoreLabel">Score</span></div>
+<div class="stat"><strong id="best">0</strong><span id="bestLabel">Best</span></div>
+</div>
+<div id="track">
+<div id="road"><div class="line"></div></div>
+<div id="player" class="car">🏎️</div>
+<div id="startScreen">
+<h2 id="startTitle">Ready to Race?</h2>
+<button id="start">▶ START GAME</button>
+</div>
+</div>
+<div class="controls">
+<button id="left">⬅️</button>
+<button id="right">➡️</button>
+</div>
+<p id="message" role="status">Use arrow keys or buttons to drive!</p>
+<footer>CREATED BY CHANDAN KUMAR</footer>
+<script src="../game-js/racing.js"></script>
+<script src='../js/star-bridge.js'></script>
+<script src='../js/child-progress.js'></script>
+<script src='../js/language-switcher.js'></script>
+<script src='../js/kids-security.js'></script>
+
+
+<script src="../js/profile-session.js"></script>
+<script src="../js/website-submissions.js"></script>
+<script src="../js/supabase-credentials.js"></script>
+<script src="../js/kids-profile-cloud-sync.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

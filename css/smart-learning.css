@@ -1,0 +1,29 @@
+﻿*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(140deg,#d9f7ff,#f5ddff,#fff0bd);font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;color:#35245b}
+header{position:sticky;top:0;background:#ffffffed;padding:13px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2;box-shadow:0 3px 15px #3332}
+header a{color:#6235bd;text-decoration:none;font-weight:800}
+header b{color:#6235bd;text-align:center}
+button{border:0;border-radius:14px;padding:10px 17px;background:#7042d8;color:white;font:700 16px 'Baloo 2',sans-serif;cursor:pointer;margin:4px}
+main{max-width:950px;margin:auto;padding:15px}
+.hero{text-align:center;padding:18px}
+.hero div{font-size:65px}
+.hero h1{font-size:38px;margin:0;color:#6737bd}
+.hero p{font-size:18px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:15px 0}
+.topic{background:#fff;padding:14px 8px;border:3px solid white;border-radius:18px;text-align:center;cursor:pointer;box-shadow:0 5px 15px #47307818;font-weight:800}
+.topic span{font-size:35px;display:block}
+.topic.active{border-color:#8051e6;background:#f0e8ff}
+.lesson{background:#ffffffed;border-radius:25px;padding:20px;text-align:center;box-shadow:0 10px 28px #50317c20}
+.teacher{font-size:65px;animation:float 2s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-9px)}}
+.visual{font-size:100px;background:linear-gradient(135deg,#e9faff,#fff1d8);border-radius:22px;margin:12px auto;padding:20px;min-height:150px}
+#itemName{color:#6035b5}
+#explanation{font-size:19px;min-height:55px}
+.actions{margin:15px}
+#speak{background:#159c78}
+.quiz{background:#f3edff;padding:14px;border-radius:18px;margin-top:15px}
+#answers{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#answers button{background:#e1d5ff;color:#43217f}
+#feedback{font-weight:800;min-height:25px}
+footer{text-align:center;padding:25px;font-weight:800;color:#8b5b19}
+@media(max-width:550px){header{flex-wrap:wrap;justify-content:center}.hero h1{font-size:30px}.lesson{padding:12px}.visual{font-size:75px}}

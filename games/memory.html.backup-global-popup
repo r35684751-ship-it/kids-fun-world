@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match - Kids Fun World</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;background:linear-gradient(135deg,#6c5ce7,#00cec9);color:#fff;text-align:center;padding:20px}
+header{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a,.control{color:#fff;text-decoration:none;background:#ffffff25;border:2px solid #ffffff55;border-radius:15px;padding:10px 17px;font-weight:800;cursor:pointer}
+h1{font-size:clamp(30px,6vw,48px);margin:25px 0 5px;text-shadow:3px 4px 0 #4938a8}
+.subtitle{margin:0 0 22px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px auto}
+.stat{background:#fff;color:#4938a8;border-radius:18px;padding:10px 24px;min-width:105px;box-shadow:0 6px 0 #4938a855}
+.stat strong{display:block;font-size:25px}
+.stat span{font-size:14px}
+#gameBoard{width:min(100%,560px);margin:25px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{height:105px;border:0;border-radius:18px;background:linear-gradient(145deg,#fff,#dfe6ff);box-shadow:0 7px 0 #4135a0;cursor:pointer;font-size:42px;color:#4938a8;transition:transform .2s,background .2s}
+.card:hover{transform:translateY(-5px) scale(1.04)}
+.card:active{transform:scale(.95)}
+.card.open,.card.matched{background:linear-gradient(145deg,#ffeaa7,#fab1a0)}
+.card.matched{opacity:.65;cursor:default}
+#message{font-size:22px;font-weight:800;min-height:38px}
+#restart{background:#ff7675;border:0;border-radius:18px;padding:13px 30px;color:white;font:800 18px 'Baloo 2',sans-serif;cursor:pointer;box-shadow:0 6px 0 #c44569}
+#restart:hover{transform:translateY(-3px);filter:brightness(1.08)}
+footer{margin-top:35px;font-weight:700}
+@media(max-width:480px){body{padding:12px}.card{height:76px;font-size:32px}#gameBoard{gap:9px}.stat{padding:8px 15px;min-width:85px}}
+</style>
+<link rel='stylesheet' href='../css/language-switcher.css'>
+<link rel='stylesheet' href='../css/kids-security.css'>
+</head>
+<body>
+<header>
+<a href="../index.html">🏠 Home</a>
+<button class="control" id="languageBtn">हिन्दी</button>
+<a href="../index.html">🌈 Kids Fun World</a>
+</header>
+<main>
+<h1 id="heading">🧠 Memory Match</h1>
+<p class="subtitle" id="subtitle">Find all matching Emoji pairs!</p>
+<div class="stats">
+<div class="stat"><strong id="moves">0</strong><span id="movesLabel">Moves</span></div>
+<div class="stat"><strong id="timer">00:00</strong><span id="timeLabel">Time</span></div>
+<div class="stat"><strong id="matches">0/8</strong><span id="matchesLabel">Matches</span></div>
+</div>
+<div id="gameBoard"></div>
+<p id="message" role="status">Let's Play! 🎉</p>
+<button id="restart">🔄 Restart Game</button>
+</main>
+<footer>CREATED BY CHANDAN KUMAR</footer>
+<script src="../game-js/memory.js"></script>
+<script src='../js/star-bridge.js'></script>
+<script src='../js/child-progress.js'></script>
+<script src='../js/language-switcher.js'></script>
+<script src='../js/kids-security.js'></script>
+</body>
+</html>
+
+
+

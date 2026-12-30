@@ -1,0 +1,143 @@
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.world-card {
+    position: relative;
+    min-height: 220px;
+    padding: 25px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 25px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    background: linear-gradient(145deg, #ffffff, #edf4ff);
+    box-shadow: 0 10px 0 rgba(35, 50, 100, 0.12), 0 15px 30px rgba(40, 50, 100, 0.12);
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.world-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    top: -65px;
+    right: -55px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.world-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 16px 0 rgba(35, 50, 100, 0.10), 0 22px 38px rgba(40, 50, 100, 0.22);
+    filter: brightness(1.06);
+}
+
+.world-card:active {
+    transform: translateY(-2px) scale(0.97);
+}
+
+.world-icon {
+    position: relative;
+    display: block;
+    font-size: 58px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.15));
+    transition: transform 0.3s ease;
+}
+
+.world-card:hover .world-icon {
+    transform: translateY(-7px) rotate(-7deg) scale(1.12);
+}
+
+.world-card h3 {
+    position: relative;
+    margin: 8px 0;
+    color: #26345f;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.world-card p {
+    position: relative;
+    margin: 0;
+    color: #586582;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.world-card .world-play {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: #fff;
+    background: #5548df;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 5px 0 rgba(45, 35, 130, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.world-card:hover .world-play {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(45, 35, 130, 0.25);
+}
+
+.world-card:nth-child(1) { background: linear-gradient(145deg, #ffe0d2, #fff1b9); }
+.world-card:nth-child(2) { background: linear-gradient(145deg, #dcd9ff, #f1e5ff); }
+.world-card:nth-child(3) { background: linear-gradient(145deg, #ffd9ed, #ffe9c8); }
+.world-card:nth-child(4) { background: linear-gradient(145deg, #d7edff, #e7e0ff); }
+.world-card:nth-child(5) { background: linear-gradient(145deg, #ffe3a9, #ffd6dc); }
+.world-card:nth-child(6) { background: linear-gradient(145deg, #d2fff0, #d9e7ff); }
+.world-card:nth-child(7) { background: linear-gradient(145deg, #fff0b8, #d9f8d5); }
+.world-card:nth-child(8) { background: linear-gradient(145deg, #d5f5ff, #d9ddff); }
+.world-card:nth-child(9) { background: linear-gradient(145deg, #c8f4ff, #d9eaff); }
+.world-card:nth-child(10) { background: linear-gradient(145deg, #dcd7ff, #f9d8ff); }
+.world-card:nth-child(11) { background: linear-gradient(145deg, #ffe0e9, #fff0c9); }
+.world-card:nth-child(12) { background: linear-gradient(145deg, #ffdfed, #e7dcff); }
+
+@media (max-width: 1000px) {
+    .world-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 650px) {
+    .world-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .world-card {
+        min-height: 190px;
+        padding: 20px 12px;
+    }
+
+    .world-icon {
+        font-size: 46px;
+    }
+
+    .world-card h3 {
+        font-size: 17px;
+    }
+
+    .world-card p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .world-grid {
+        gap: 10px;
+    }
+
+    .world-card {
+        padding: 16px 8px;
+    }
+}

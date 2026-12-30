@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treasure Adventure - Kids Fun World</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(140deg,#102d45,#176b58,#2c9670);font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;color:white;text-align:center;padding:18px}
+.game{max-width:650px;margin:20px auto;background:#ffffff18;border:2px solid #ffffff35;border-radius:25px;padding:22px;box-shadow:0 15px 40px #001b2b55}
+h1{font-size:34px;margin:5px}.info{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;margin:15px 0}.stat{background:#ffffff20;padding:9px 18px;border-radius:13px}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:390px;margin:20px auto}
+.cell{aspect-ratio:1;background:#d5f5a7;color:#17442b;border:0;border-radius:12px;font-size:27px;cursor:pointer;box-shadow:0 4px #83b65b}
+.cell:disabled{cursor:default;opacity:.9}.cell.player{background:#ffe08a}.cell.treasure{background:#ffd34e}
+button.action{border:0;border-radius:14px;padding:11px 23px;margin:6px;background:#ffca4b;color:#493000;font:700 18px 'Baloo 2';cursor:pointer}
+#message{font-size:19px;min-height:35px;margin:12px}
+@media(max-width:450px){.game{padding:12px}#board{gap:5px}.cell{font-size:22px}}
+</style>
+<link rel='stylesheet' href='../css/language-switcher.css'>
+<link rel='stylesheet' href='../css/kids-security.css'>
+</head>
+<body>
+<div class="game">
+<h1>🗺️ Treasure Adventure</h1>
+<p id="subtitle">Find the hidden treasure!</p>
+<div class="info">
+<div class="stat">⭐ <span id="moves">0</span> Moves</div>
+<div class="stat">💎 <span id="found">0</span> Treasures</div>
+</div>
+<div id="message">Tap a nearby tile to explore!</div>
+<div id="board"></div>
+<button class="action" id="restart">🔄 Restart</button>
+<button class="action" id="language">हिंदी / English</button>
+<a href="../index.html" style="color:white;display:block;margin-top:15px">← Back to Home</a>
+</div>
+<script src="../game-js/adventure.js"></script>
+<script src='../js/star-bridge.js'></script>
+<script src='../js/child-progress.js'></script>
+<script src='../js/language-switcher.js'></script>
+<script src='../js/kids-security.js'></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="global-no-browser-popups">
+(function () {
+    window.alert = function () {};
+    window.confirm = function () { return false; };
+    window.prompt = function () { return null; };
+    window.open = function () { return null; };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzle World - Kids Fun World</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;text-align:center;color:white;font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;background:linear-gradient(135deg,#ff7675,#6c5ce7,#00cec9)}
+header{max-width:650px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a,button{border:0;border-radius:14px;padding:11px 18px;color:white;background:#ffffff35;font:700 16px inherit;text-decoration:none;cursor:pointer}
+h1{font-size:clamp(32px,7vw,48px);text-shadow:3px 4px #5540a8;margin:25px 0 5px}
+.stats{display:flex;justify-content:center;gap:12px;margin:20px auto}
+.stat{background:white;color:#5540a8;border-radius:15px;padding:10px 22px;min-width:100px}
+.stat strong{display:block;font-size:25px}
+#board{width:min(90vw,390px);aspect-ratio:1;margin:20px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:10px;background:#ffffff45;border-radius:22px;box-shadow:0 10px 25px #30208055}
+.tile{border-radius:15px;background:linear-gradient(145deg,#ffeaa7,#fab1a0);color:#5038a4;font-size:clamp(28px,8vw,48px);font-weight:800;box-shadow:0 5px 0 #bd7774;transition:.2s}
+.tile:hover{transform:translateY(-4px);filter:brightness(1.1)}
+.tile:active{transform:scale(.94)}
+.tile.empty{background:#ffffff20;box-shadow:none;cursor:default}
+#message{font-size:21px;min-height:32px;font-weight:800}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#shuffle{background:#00b894}
+#restart{background:#e84393}
+footer{margin-top:35px;font-weight:800}
+@media(max-width:450px){.stat{padding:8px 13px;min-width:85px}#board{gap:7px}}
+</style>
+<link rel='stylesheet' href='../css/language-switcher.css'>
+<link rel='stylesheet' href='../css/kids-security.css'>
+</head>
+<body>
+<header>
+<a href="../index.html">🏠 Home</a>
+<button id="language">हिन्दी</button>
+<a href="memory.html">🧠 Memory Game</a>
+</header>
+<main>
+<h1 id="heading">🧩 Sliding Puzzle</h1>
+<p id="subtitle">Arrange the numbers from 1 to 8!</p>
+<div class="stats">
+<div class="stat"><strong id="moves">0</strong><span id="movesLabel">Moves</span></div>
+<div class="stat"><strong id="timer">00:00</strong><span id="timeLabel">Time</span></div>
+</div>
+<div id="board"></div>
+<p id="message" role="status">Let's solve the puzzle! 🎯</p>
+<div class="actions">
+<button id="shuffle">🔀 Shuffle</button>
+<button id="restart">🔄 Restart</button>
+</div>
+</main>
+<footer>CREATED BY CHANDAN KUMAR</footer>
+<script src="../game-js/puzzles.js"></script>
+<script src='../js/star-bridge.js'></script>
+<script src='../js/child-progress.js'></script>
+<script src='../js/language-switcher.js'></script>
+<script src='../js/kids-security.js'></script>
+
+
+<script src="../js/profile-session.js"></script>
+<script src="../js/website-submissions.js"></script>
+<script src="../js/supabase-credentials.js"></script>
+<script src="../js/kids-profile-cloud-sync.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

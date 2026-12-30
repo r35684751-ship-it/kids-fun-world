@@ -1,0 +1,103 @@
+﻿$base="$env:USERPROFILE\Desktop\children"
+
+$backup="$base\backups\magical-stories-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+New-Item -ItemType Directory -Path $backup -Force | Out-Null
+
+Copy-Item "$base\activities\stories.html" "$backup\stories.html"
+Copy-Item "$base\game-js\stories.js" "$backup\stories.js"
+
+$html = @'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magical Story World - Kids Fun World</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/language-switcher.css">
+<link rel="stylesheet" href="../css/kids-security.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;min-height:100vh;background:linear-gradient(135deg,#171c49,#5142a5,#b46bcb);font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;color:white}
+.wrap{max-width:1150px;margin:auto}
+header{text-align:center;padding:20px 5px}
+h1{font-size:clamp(30px,5vw,48px);margin:0;text-shadow:0 4px 12px #0005}
+.subtitle{font-size:18px;margin:5px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px}
+.stat{background:#ffffff22;border:1px solid #ffffff50;border-radius:15px;padding:9px 18px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.panel,.reader{background:#ffffff20;border:1px solid #ffffff50;border-radius:22px;padding:18px;backdrop-filter:blur(10px)}
+.panel h3{text-align:center;margin-top:0;font-size:23px}
+.story-list{display:grid;gap:9px;max-height:580px;overflow-y:auto;padding:3px}
+.story-choice{background:#fff;color:#392d64;border:0;border-radius:13px;padding:12px;text-align:left;font:700 15px 'Baloo 2','Noto Sans Devanagari';cursor:pointer;transition:.2s}
+.story-choice:hover{transform:translateX(4px);background:#ffe9a1}
+.story-choice.active{background:#ffe47b;box-shadow:0 0 0 2px white}
+.reader{min-height:550px}
+.cover{font-size:78px;text-align:center;padding:8px}
+h2{text-align:center;font-size:30px;margin:5px}
+.story-meta{text-align:center;color:#ffeaa0;margin:8px}
+#storyText{font-size:19px;line-height:2;white-space:pre-line;min-height:220px;padding:12px 5px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+button.action{border:0;border-radius:13px;padding:11px 17px;background:#ffe47b;color:#382d64;font:700 16px 'Baloo 2','Noto Sans Devanagari';cursor:pointer}
+button.action:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.generate{background:linear-gradient(120deg,#ff9e57,#ffdc6c)!important;font-size:18px!important;padding:14px 22px!important}
+#status{text-align:center;min-height:28px;color:#fff3b0}
+.story-list::-webkit-scrollbar{width:7px}
+.story-list::-webkit-scrollbar-thumb{background:#ffe47b;border-radius:10px}
+a{color:white}
+@media(max-width:700px){
+body{padding:9px}
+.layout{grid-template-columns:1fr}
+.story-list{grid-template-columns:1fr 1fr;max-height:320px}
+.panel,.reader{padding:13px}
+#storyText{font-size:17px;line-height:1.9}
+h2{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📖 Magical Story World ✨</h1>
+<p class="subtitle" id="subtitle">Explore magical adventures, wonderful friends and amazing stories!</p>
+<div class="stats">
+<div class="stat">📚 <span id="totalStories">15</span> Stories</div>
+<div class="stat">🌟 <span id="readCount">0</span> Read</div>
+<div class="stat">✨ Endless Adventures</div>
+</div>
+</header>
+<div class="layout">
+<aside class="panel">
+<h3 id="chooseTitle">🌟 Story Library</h3>
+<div class="story-list" id="storyList"></div>
+</aside>
+<main class="reader">
+<div class="cover" id="cover">🦁</div>
+<h2 id="storyTitle">The Kind Lion</h2>
+<div class="story-meta" id="storyMeta">🌟 A magical adventure</div>
+<div id="storyText"></div>
+<div class="controls">
+<button class="action" id="previous">⬅ Previous</button>
+<button class="action" id="read">🔊 Read Aloud</button>
+<button class="action" id="stop">⏹ Stop</button>
+<button class="action" id="next">Next ➡</button>
+<button class="action" id="language">हिन्दी / English</button>
+</div>
+<div class="controls">
+<button class="action generate" id="generate">✨ Generate New Story</button>
+</div>
+<div id="status"></div>
+</main>
+</div>
+<p style="text-align:center;margin-top:22px"><a href="../index.html">🏠 Back to Home</a></p>
+</div>
+<script src="../game-js/stories.js"></script>
+</body>
+</html>
+'@
+
+Set-Content -Path "$base\activities\stories.html" -Value $html -Encoding UTF8
+
+Write-Host "PART 1 COMPLETE - HTML saved and backup created!" -ForegroundColor Green
+Write-Host "Backup: $backup"

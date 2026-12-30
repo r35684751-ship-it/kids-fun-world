@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Learning Cartoon World</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/smart-learning.css">
+<link rel="stylesheet" href="../css/media-upgrade.css">
+<link rel='stylesheet' href='../css/language-switcher.css'>
+<link rel='stylesheet' href='../css/kids-security.css'>
+</head>
+<body>
+<header><a href="../activities/cartoon-cinema.html">🍿 Cartoon Cinema</a><b>🧠 SMART LEARNING WORLD</b><button id="language">हिंदी</button></header>
+<main>
+<section class="hero"><div>🎓</div><h1>Learn with Fun!</h1><p>खेल-खेल में सीखो, असली दुनिया को पहचानो!</p></section>
+<section class="topics" id="topics"></section>
+<section class="lesson">
+<div class="teacher" id="teacher">👨‍🏫</div>
+<h2 id="lessonTitle">Welcome, Little Learner!</h2>
+<div class="visual" id="visual">🌟</div>
+<h2 id="itemName">Choose a learning topic!</h2>
+<p id="explanation">अपना पसंदीदा विषय चुनो और सीखना शुरू करो।</p>
+<div class="actions">
+<button id="previous">⬅ Previous</button>
+<button id="speak">🔊 Listen</button>
+<button id="next">Next ➡</button>
+</div>
+<div class="quiz">
+<h3 id="question">Quick Quiz ⭐</h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+</div>
+</section>
+<footer>CREATED BY CHANDAN KUMAR</footer>
+</main>
+<script src="../game-js/smart-learning.js"></script>
+<script src="../js/star-bridge.js"></script>
+<script src='../js/screen-time.js'></script>
+<script src='../js/child-progress.js'></script>
+<script src="../js/media-upgrade.js"></script>
+<script src='../js/language-switcher.js'></script>
+<script src='../js/kids-security.js'></script>
+</body>
+</html>
+
+
+
+
+
+

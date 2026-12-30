@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magical Story World</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/language-switcher.css">
+<link rel="stylesheet" href="../css/kids-security.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;min-height:100vh;background:linear-gradient(135deg,#171c49,#5142a5,#b46bcb);font-family:'Baloo 2','Noto Sans Devanagari',sans-serif;color:white}
+.wrap{max-width:1150px;margin:auto}
+header{text-align:center;padding:20px 5px}
+h1{font-size:clamp(30px,5vw,48px);margin:0}
+.subtitle{font-size:18px}
+.stats,.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px}
+.stat,.panel,.reader{background:#ffffff20;border:1px solid #ffffff50;border-radius:20px;padding:16px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.panel h3{text-align:center}
+.story-list{display:grid;gap:9px;max-height:580px;overflow:auto}
+.story-choice{background:white;color:#392d64;border:0;border-radius:13px;padding:12px;text-align:left;font:700 15px 'Baloo 2','Noto Sans Devanagari';cursor:pointer}
+.story-choice.active{background:#ffe47b}
+.reader{min-height:500px}
+.cover{text-align:center;font-size:75px}
+h2{text-align:center}
+#storyText{font-size:19px;line-height:2;white-space:pre-line;min-height:200px}
+.action{border:0;border-radius:13px;padding:11px 16px;background:#ffe47b;color:#382d64;font:700 16px 'Baloo 2','Noto Sans Devanagari';cursor:pointer}
+.action:disabled{opacity:.4}
+.generate{background:linear-gradient(120deg,#ff9e57,#ffdc6c);font-size:18px;padding:14px 22px}
+#status{text-align:center;min-height:28px;color:#fff3b0}
+a{color:white}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.story-list{grid-template-columns:1fr 1fr;max-height:300px}#storyText{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📖 Magical Story World ✨</h1>
+<p class="subtitle" id="subtitle">Explore magical adventures, wonderful friends and amazing stories!</p>
+<div class="stats">
+<div class="stat">📚 <span id="totalStories">15</span> Stories</div>
+<div class="stat">🌟 <span id="readCount">0</span> Read</div>
+<div class="stat">✨ Endless Adventures</div>
+</div>
+</header>
+<div class="layout">
+<aside class="panel">
+<h3 id="chooseTitle">🌟 Story Library</h3>
+<div class="story-list" id="storyList"></div>
+</aside>
+<main class="reader">
+<div class="cover" id="cover">🦁</div>
+<h2 id="storyTitle">The Kind Lion</h2>
+<div id="storyText"></div>
+<div class="controls">
+<button class="action" id="previous">⬅ Previous</button>
+<button class="action" id="read">🔊 Read Aloud</button>
+<button class="action" id="stop">⏹ Stop</button>
+<button class="action" id="next">Next ➡</button>
+<button class="action" id="language">हिन्दी / English</button>
+</div>
+<div class="controls">
+<button class="action generate" id="generate">✨ Generate New Story</button>
+</div>
+<div id="status"></div>
+</main>
+</div>
+<p style="text-align:center;margin-top:22px"><a href="../index.html">🏠 Back to Kids Fun World</a></p>
+</div>
+<script src="../game-js/stories.js"></script>
+
+
+<script src="../js/profile-session.js"></script>
+<script src="../js/website-submissions.js"></script>
+<script src="../js/supabase-credentials.js"></script>
+<script src="../js/kids-profile-cloud-sync.js"></script>
+</body>
+</html>
+
+
+
+
+
