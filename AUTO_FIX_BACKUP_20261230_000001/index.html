@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="global-no-browser-popups">
+(function () {
+    window.alert = function () {};
+    window.confirm = function () { return false; };
+    window.prompt = function () { return null; };
+    window.open = function () { return null; };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KIDS FUN WORLD - Play, Create, Explore and Enjoy!">
+<meta name="theme-color" content="#f7eaff">
+<title>KIDS FUN WORLD | Magical Playground</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/worlds.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<link rel='stylesheet' href='css/language-switcher.css'>
+<link rel='stylesheet' href='css/kids-security.css'>
+</head>
+<body>
+
+<div class="background-effects">
+<div class="bg-orb orb-one"></div>
+<div class="bg-orb orb-two"></div>
+<div class="bg-orb orb-three"></div>
+</div>
+
+<header class="topbar">
+<a href="index.html" class="logo">
+<span class="logo-icon">🌈</span>
+<span>KIDS <b>FUN</b> WORLD</span>
+</a>
+
+<nav class="navigation">
+<a href="#home" data-en="Home" data-hi="होम">Home</a>
+<a href="#worlds" data-en="My Worlds" data-hi="मेरी दुनिया">My Worlds</a>
+<a href="#activities" data-en="Activities" data-hi="गतिविधियाँ">Activities</a>
+<a href="#parents" data-en="Parents" data-hi="अभिभावक">Parents</a>
+</nav>
+
+<div class="header-actions">
+<button class="language-button" id="languageBtn">हिंदी</button>
+<button class="profile-button" id="profileBtn">
+👤 <span data-en="My Profile" data-hi="मेरी प्रोफाइल">My Profile</span>
+</button>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+
+<div class="welcome-pill">
+✨
+<span data-en="WELCOME TO YOUR MAGICAL PLAYGROUND" data-hi="आपकी जादुई खेल की दुनिया में स्वागत है">
+WELCOME TO YOUR MAGICAL PLAYGROUND
+</span>
+</div>
+
+<h1>
+<span data-en="Play, Create &" data-hi="खेलो, बनाओ और">Play, Create &</span>
+<span class="rainbow-text" data-en="Explore!" data-hi="नई दुनिया खोजो!">Explore!</span>
+</h1>
+
+<p data-en="A magical world full of games, creativity, adventures and endless fun!"
+data-hi="खेलों, रचनात्मकता, रोमांच और ढेर सारी मस्ती से भरी एक जादुई दुनिया!">
+A magical world full of games, creativity, adventures and endless fun!
+</p>
+
+<div class="hero-buttons">
+<a href="#worlds" class="main-button" data-en="🚀 Explore Worlds" data-hi="🚀 दुनिया देखें">🚀 Explore Worlds</a>
+<a href="#activities" class="secondary-button" data-en="🎨 Start Creating" data-hi="🎨 बनाना शुरू करें">🎨 Start Creating</a>
+</div>
+
+<div class="hero-stats">
+<div><strong>12</strong><span data-en="Magical Worlds" data-hi="जादुई दुनिया">Magical Worlds</span></div>
+<div><strong>∞</strong><span data-en="Fun Moments" data-hi="मस्ती के पल">Fun Moments</span></div>
+<div><strong>⭐</strong><span data-en="Amazing Games" data-hi="शानदार गेम्स">Amazing Games</span></div>
+</div>
+
+<div class="hero-circle">
+<div class="hero-character">🦊</div>
+<div class="character-caption">Let's Play!</div>
+</div>
+
+<div class="floating-card floating-one">🎮 Games</div>
+<div class="floating-card floating-two">🎨 Art</div>
+<div class="floating-card floating-three">🚀 Adventure</div>
+</div>
+
+<div class="creator-credit">
+<span class="creator-small">CREATED BY</span>
+<span class="creator-name">CHANDAN KUMAR</span>
+</div>
+</section>
+
+<section class="section worlds-section" id="worlds">
+<div class="section-heading">
+<div>
+<span class="eyebrow" data-en="DISCOVER THE MAGIC" data-hi="जादुई दुनिया खोजें">DISCOVER THE MAGIC</span>
+<h2 data-en="Explore Your Worlds 🌍" data-hi="अपनी दुनिया में घूमें 🌍">Explore Your Worlds 🌍</h2>
+<p data-en="Choose your favourite world and start the fun!" data-hi="अपनी पसंदीदा दुनिया चुनें और मस्ती शुरू करें!">Choose your favourite world and start the fun!</p>
+</div>
+<span class="heading-star">✨</span>
+</div>
+<div class="world-grid" id="worldGrid"></div>
+</section>
+
+<section class="section activity-section" id="activities">
+<div class="section-heading">
+<div>
+<span class="eyebrow" data-en="MORE FUN FOR YOU" data-hi="आपके लिए और भी मस्ती">MORE FUN FOR YOU</span>
+<h2 data-en="Fun Activities 🎉" data-hi="मजेदार गतिविधियाँ 🎉">Fun Activities 🎉</h2>
+<p data-en="Choose an activity and enjoy learning!" data-hi="कोई गतिविधि चुनें और सीखने का आनंद लें!">Choose an activity and enjoy learning!</p>
+</div>
+</div>
+
+<div class="activity-grid">
+<a href="activities/quiz.html" class="activity-card pink">
+<span>🧠</span><h3 data-en="Quiz Challenge" data-hi="क्विज़ चुनौती">Quiz Challenge</h3>
+<p data-en="Test your knowledge" data-hi="अपना ज्ञान परखें">Test your knowledge</p>
+</a>
+
+<a href="activities/art-studio.html" class="activity-card blue">
+<span>🎨</span><h3 data-en="Art Studio" data-hi="आर्ट स्टूडियो">Art Studio</h3>
+<p data-en="Draw and create pictures" data-hi="चित्र बनाएँ और रंग भरें">Draw and create pictures</p>
+</a>
+
+<a href="activities/stories.html" class="activity-card yellow">
+<span>📖</span><h3 data-en="Story Time" data-hi="कहानी का समय">Story Time</h3>
+<p data-en="Enjoy magical stories" data-hi="जादुई कहानियाँ सुनें">Enjoy magical stories</p>
+</a>
+
+<a href="activities/music.html" class="activity-card purple">
+<span>🎵</span><h3 data-en="Music Studio" data-hi="म्यूजिक स्टूडियो">Music Studio</h3>
+<p data-en="Make your own music" data-hi="अपना संगीत बनाएँ">Make your own music</p>
+</a>
+
+<a href="activities/brain.html" class="activity-card green">
+<span>🧩</span><h3 data-en="Brain Challenge" data-hi="दिमागी चुनौती">Brain Challenge</h3>
+<p data-en="Train your smart brain" data-hi="अपने दिमाग को तेज करें">Train your smart brain</p>
+</a>
+
+<a href="games/memory.html" class="activity-card orange">
+<span>🃏</span><h3 data-en="Memory Challenge" data-hi="याददाश्त चुनौती">Memory Challenge</h3>
+<p data-en="Match the matching cards" data-hi="एक जैसी तस्वीरें मिलाएँ">Match the matching cards</p>
+</a>
+</div>
+</section>
+
+<section class="parent-section" id="parents">
+<div class="parent-icon">👨‍👩‍👧</div>
+<div class="parent-content">
+<h2 data-en="A Special Space for Parents" data-hi="माता-पिता के लिए खास जगह">A Special Space for Parents</h2>
+<p data-en="Manage child profiles and explore the profile and rewards area."
+data-hi="बच्चों की प्रोफाइल और उनके रिवॉर्ड देखें।">
+Manage child profiles and explore the profile and rewards area.
+</p>
+</div>
+<button class="parent-button" id="parentBtn" data-en="Parents Zone →" data-hi="पैरेंट्स ज़ोन →">Parents Zone →</button>
+</section>
+</main>
+
+<footer>
+<div class="footer-logo">🌈 KIDS FUN WORLD</div>
+<p data-en="Play • Create • Explore • Enjoy!" data-hi="खेलो • बनाओ • खोजो • आनंद लो!">Play • Create • Explore • Enjoy!</p>
+<p class="footer-credit">Created with ❤️ by <b>Chandan Kumar</b></p>
+<small>© 2026 KIDS FUN WORLD</small>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+<script src='js/screen-time.js'></script>
+<script src='js/star-bridge.js'></script>
+<script src='js/child-progress.js'></script>
+<script src='js/language-switcher.js'></script>
+<script src='js/kids-security.js'></script>
+
+<script src="js/profile-session.js"></script>
+<script src="../js/website-submissions.js"></script>
+<script src="../js/supabase-credentials.js"></script>
+<script src="../js/kids-profile-cloud-sync.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

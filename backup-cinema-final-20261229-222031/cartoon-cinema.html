@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171638">
+<title>Kids Fun World - Cartoon Cinema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/cartoon-cinema.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<a class="brand" href="../index.html"><span class="logo">▶</span><span><b>KIDS FUN WORLD</b><small>CARTOON CINEMA</small></span></a>
+<div class="top-actions">
+<button id="languageBtn">हिन्दी / English</button>
+<a href="../index.html">⌂ Home</a>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<span class="tag">🌈 KIDS ENTERTAINMENT WORLD</span>
+<h1 data-hi="देखो, सीखो और <em>मज़े करो!</em>" data-en="Watch, learn & <em>have fun!</em>">देखो, सीखो और <em>मज़े करो!</em></h1>
+<p data-hi="कार्टून, कहानियाँ, कविताएँ और मज़ेदार वीडियो — सब एक ही जगह।" data-en="Cartoons, stories, poems and fun videos — all in one place.">कार्टून, कहानियाँ, कविताएँ और मज़ेदार वीडियो — सब एक ही जगह।</p>
+<div class="hero-tags"><span>🎬 Cartoons</span><span>📚 Stories</span><span>🎵 Rhymes</span></div>
+</div>
+<div class="hero-art">🚀 🌈 ⭐</div>
+</section>
+
+<main>
+<section class="watch-section">
+<div class="section-title"><div><small>NOW PLAYING</small><h2 id="nowTitle">अपना पसंदीदा वीडियो चुनें</h2></div><span class="live">● KIDS CINEMA</span></div>
+<div class="watch-layout">
+<div class="player-card">
+<div id="playerHost" class="player-screen">
+<div class="placeholder"><span>▶</span><b>वीडियो चुनकर मज़ा शुरू करें</b><small>Your video will appear here</small></div>
+</div>
+<div class="controls">
+<button id="prevBtn">⏮ Previous</button>
+<button id="playPauseBtn">▶ Play</button>
+<button id="nextBtn">Next ⏭</button>
+<button id="randomBtn">🔀 Random</button>
+<button id="miniBtn">▣ Mini</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="library">
+<div class="section-title library-heading">
+<div><small>EXPLORE LIBRARY</small><h2 data-hi="अपनी पसंद चुनें" data-en="Pick your favourite">अपनी पसंद चुनें</h2></div>
+<input id="searchInput" type="search" placeholder="वीडियो खोजें / Search videos">
+</div>
+<nav id="categoryNav" class="categories"></nav>
+<div class="playlist-banner">
+<div><span class="music-icon">♫</span><div><b id="playlistTitle">Category Playlist</b><small id="playlistSub">लगातार वीडियो देखें</small></div></div>
+<button id="playPlaylistBtn">▶ Play Playlist</button>
+</div>
+<div id="videoGrid" class="video-grid"></div>
+<p id="emptyState" class="empty" hidden>इस category में कोई वीडियो नहीं मिला।</p>
+</section>
+
+<section class="parent-note">
+<span>💛</span>
+<p><b>Parents' note:</b> Videos are streamed from YouTube. YouTube controls availability, advertisements and recommendations. बच्चों को निगरानी में वीडियो दिखाएँ।</p>
+</section>
+</main>
+<footer>Made with 💜 for little explorers · Kids Fun World</footer>
+</div>
+<div id="toast" class="toast"></div>
+<script src="../game-js/cartoon-cinema.js"></script>
+
+<script src="../js/profile-session.js"></script>
+<script src="../js/website-submissions.js"></script>
+<script src="../js/supabase-credentials.js"></script>
+<script src="../js/kids-profile-cloud-sync.js"></script>
+</body>
+</html>
+
+
+
+
+
+
